@@ -1,0 +1,8 @@
+import cv2
+
+cv2.name_window('Track')
+cv2.resizeWindow('Track', 700, 512)
+
+def track()
+pass
+cv2.create_Trackbar('hue min', )

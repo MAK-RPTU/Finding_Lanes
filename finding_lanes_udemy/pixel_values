@@ -1,0 +1,31 @@
+import cv2
+
+def print_image_values(image):
+    # Create a window to display the image
+    cv2.namedWindow('Image')
+    cv2.imshow('Image', image)
+
+    # Iterate over the pixels of the image
+    for y in range(image.shape[0]):
+        for x in range(image.shape[1]):
+            # Get the pixel value at (x, y)
+            pixel_value = image[y, x]
+
+            # Format the pixel value as a string
+            pixel_string = f'Pixel ({x}, {y}): {pixel_value}'
+
+            # Display the pixel value on the image window
+            cv2.putText(image, pixel_string, (x, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+
+            # Refresh the image window to show the updated text
+            cv2.imshow('Image', image)
+            cv2.waitKey(1)  # Add a small delay to allow the text to be displayed
+
+    cv2.waitKey(0)
+    cv2.destroyAllWindows()
+
+# Load the image
+image = cv2.imread('bricks.png')
+
+# Print the pixel values on the image window
+print_image_values(image)
